@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Кофейня Aroma</title>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero " id="home">
+        <div class="container">
+            <h1>Кофейня Aroma</h1>
+            <p>Свежий кофе и уют каждый день
+☕ С 8:00 до 22:00 • В центре города</p>
+            <a href="#menu" class="btn">Посмотреть меню</a>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="menu fade-up" id="menu">
+        <div class="container">
+            <h2>Наше меню</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <h3>Эспрессо</h3>
+                    <p>Классический крепкий кофе</p>
+                    <p>5 BYN</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Капучино</h3>
+                    <p>Классический кофе со сливками</p>
+                    <p>6 BYN</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Латте</h3>
+                    <p>Кофе с молоком</p>
+                    <p>6 BYN</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section class="about fade-up" id="about">
+        <div class="container">
+            <h2>О нас</h2>
+            <div class="about-content">
+                <img src="interior.jpg" alt="Интерьер кофейни">
+                <p>
+                    Мы открыли кофейню в 2022 году, чтобы дарить радость и вкусный кофе каждый день. 
+                    Уютная атмосфера, ароматный кофе и десерты — всё для вас!
+                </p>
+                <p> </p>
+                <p>☕ Свежая обжарка</p>
+                <p>🛋 Уютная атмосфера</p>
+                <p>📍 Удобное расположение</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contact fade-up" id="contact">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p>📍 Адрес: ул. Кофейная, 15</p>
+                    <p>📞 Телефон: +7 (999) 123-45-67</p>
+                    <p>⏰ Время работы: 08:00 - 22:00</p>
+                    <a href="tel:+79991234567" class="btn">Позвонить</a>
+                </div>
+                <div class="map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.123456!2d37.618423!3d55.751244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b549a0abcdef%3A0xabcdef123456!2z0JrQvtGB0YLRgNC40L3QuNC60LAsIDE1LCDQnNC-0YHQutC40Lkg0L_RgNC-0YHRgdC60LLQtdGA0LXQvNC10L3Rgiwg0JDQvNC10YHRgdC60LjQtQ!5e0!3m2!1sru!2s!4v1234567890"
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Кофейня Aroma</p>
+            <p>Разработка сайта: Осипова Ульяна</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+    const faders = document.querySelectorAll('.fade-up');
+
+    const appearOptions = { threshold: 0.1 };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        });
+    }, appearOptions);
+
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+    </script>
+
+</body>
+</html>

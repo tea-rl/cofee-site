@@ -1,0 +1,99 @@
+
+/* Сброс стандартных отступов */
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    background-color: #c4b6a2;
+}
+
+/* Плавный скролл */
+html { scroll-behavior: smooth; }
+
+/* Общий контейнер для контента */
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('coffee-background.jpg') center/cover no-repeat;
+    color: rgb(232, 227, 174);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 20px 0;
+}
+
+.hero {
+    margin: 0;      
+    padding: 100px 20px 50px 20px; 
+}
+
+/* Заголовок Hero */
+.hero h1 { font-size: 48px; margin-bottom: 20px; }
+.hero p { font-size: 20px; margin-bottom: 30px; }
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 16px;
+    background-color: #795548;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.btn:hover {
+    background-color: #5d4037;
+    transform: scale(1.05);
+}
+
+/* Блок меню */
+.menu { padding: 60px 0; text-align: center; }
+.menu h2 { margin-bottom: 30px; }
+.menu-items { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.menu-item { padding: 20px; background: #e0d4c3; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.menu-item:hover { transform: scale(1.05); box-shadow: 0 8px 16px rgba(0,0,0,0.3); }
+
+/* Блок О нас */
+.about { padding: 60px 0; background: linear-gradient(135deg, #989595, #e0d4c3); }
+.about h2 { text-align: center; margin-bottom: 30px; }
+.about-content { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+.about-content img { width: auto; max-width: 90%; border-radius: 15px; display: block; margin: 0 auto; }
+.about-content p { max-width: 500px; font-size: 16px; line-height: 1.5; }
+
+/* Контакты */
+.contact { padding: 60px 0; }
+.contact h2 { text-align: center; margin-bottom: 30px; }
+.contact-content { display: flex; justify-content: center; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+.contact-info { max-width: 300px; }
+.contact-info p { margin: 10px 0; font-size: 16px; }
+.map iframe { width: 90%; max-width: 400px; height: 300px; border: none; border-radius: 10px; }
+
+/* Футер */
+footer { background-color: #3e2723; color: white; text-align: center; padding: 20px 10px; font-size: 14px; }
+footer .container { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .menu-items, .about-content, .contact-content { flex-direction: column; align-items: center; gap: 20px; }
+    .about-content img, .map iframe { width: 80%; }
+    .about-content p, .contact-info { text-align: center; }
+}
+
+/* Появление блоков при скролле */
+.fade-up { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+.fade-up.show { opacity: 1; transform: translateY(0); }
